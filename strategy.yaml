@@ -1,0 +1,56 @@
+engine:
+  initial_cash: 100000.0
+  buy_commission: 0.0002
+  sell_commission: 0.0002
+  stamp_duty: 0.001
+  slippage_bps: 1.0
+  lot_size: 100
+  max_positions: 3
+  buy_mode: "fill_top_n" # "pick_rank_only" or "fill_top_n"
+  per_trade_cash_pct: 0.95
+  top_k: 5
+  pick_rank: 1
+  rebalance_times:
+    - "10:30:00"
+    - "14:30:00"
+  sell_check: "every_bar" # "every_bar" or "rebalance_times"
+  force_close_at_end: true
+  blacklist_file: "results/blacklist_codes.txt"
+  use_manifest: true
+  manifest_path: "results/factor_manifest.csv"
+  rebuild_manifest: false
+  benchmark_symbol: "sh000300"
+  benchmark_name: "CSI300"
+
+conditions:
+  buy: "signal_macd_kdj == 1"
+  sell: "macd < macd_signal or j > 80"
+
+risk:
+  stop_loss_pct: 0.03
+  take_profit_pct: 0.06
+  max_hold_bars: 40
+
+ranking:
+  fields:
+    - field: "turnover"
+      ascending: false
+    - field: "volume"
+      ascending: false
+
+execution:
+  check_tradable: true
+  block_buy_on_limit_up: true
+  block_sell_on_limit_down: false
+  limit_up_pct: 9.8
+  limit_down_pct: -9.8
+
+analysis:
+  plot: true
+  segments:
+    - name: "Phase_A"
+      start: "2026-01-01 00:00:00"
+      end: "2026-01-31 23:59:59"
+    - name: "Phase_B"
+      start: "2026-02-01 00:00:00"
+      end: "2026-12-31 23:59:59"

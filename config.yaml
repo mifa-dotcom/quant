@@ -1,0 +1,24 @@
+project:
+  base_dir: "E:/a_shujuhuice"
+
+paths:
+  data_base: "data_base"
+  min30: "data_base/min30"
+  daily: "data_base/daily"
+  factor_lib: "factor_lib"
+  results: "results"
+
+data_fetch:
+  period: "30"
+  adjust: "qfq"
+  default_start_date: "2000-01-01 09:30:00"
+  retry:
+    max_retries: 3
+    retry_sleep_seconds: 1.5
+  request_sleep_seconds: 0.2
+  incremental: true
+
+trading_cost:
+  buy_commission: 0.0002
+  sell_commission: 0.0002
+  stamp_duty: 0.001

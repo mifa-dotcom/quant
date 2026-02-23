@@ -1,0 +1,39 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual envs
+.venv/
+venv/
+
+# Build / packaging outputs
+build/
+dist/
+*.spec
+*.exe
+
+# Local dependency caches and vendor mirrors
+.deps/
+.vendor/
+.vendor_cache/
+.pyi_vendor/
+
+# Temp/runtime folders
+.tmp/
+.tmp2/
+.tmp3/
+.tmp4/
+.tmp5/
+.mplconfig/
+
+# Data and generated results
+data_base/
+results/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
